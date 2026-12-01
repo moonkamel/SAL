@@ -48,7 +48,12 @@ const SORTS: { key: PlaceSort; label: string }[] = [
 export default function ResultsScreen() {
   const colors = useColors();
   const styles = useStyles();
-  const { q, ambiance, open } = useLocalSearchParams<{ q: string; ambiance?: string; open?: string }>();
+  const { q, ambiance, open, sunday } = useLocalSearchParams<{
+    q: string;
+    ambiance?: string;
+    open?: string;
+    sunday?: string;
+  }>();
   const query = (q ?? '').trim();
   const { refresh } = useUserLocation();
   const { canRequestAds } = useAds();
@@ -61,6 +66,7 @@ export default function ResultsScreen() {
       ...(initial.length ? { ambiance: initial } : {}),
       // Raccourci « maintenant » de l'accueil : seulement les adresses ouvertes.
       ...(open === '1' ? { openNow: true } : {}),
+      ...(sunday === '1' ? { openSunday: true } : {}),
     };
   });
   const [filtersVisible, setFiltersVisible] = useState(false);

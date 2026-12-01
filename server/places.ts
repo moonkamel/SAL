@@ -141,6 +141,8 @@ interface GooglePlace {
     nextOpenTime?: string;
     nextCloseTime?: string;
     weekdayDescriptions?: string[];
+    /** Créneaux des 7 prochains jours (jour 0 = dimanche), fermetures exceptionnelles comprises. */
+    periods?: { open?: { day?: number } }[];
   };
   photos?: GooglePhoto[];
   reviews?: GoogleReview[];
@@ -179,6 +181,8 @@ export interface RawPlace {
   opening?: OpeningStatus;
   photo?: PhotoRef;
   ambiance?: Ambiance[];
+  /** Ouvert ce dimanche (horaires Google des 7 prochains jours) ; absent si horaires inconnus. */
+  openSunday?: boolean;
 }
 
 export interface TextSearchParams {
@@ -292,6 +296,12 @@ export function pickRecentReviews(reviews: GoogleReview[] | undefined): Review[]
     }));
 }
 
+/** Ouvert ce dimanche ? `undefined` quand Google ne donne pas les horaires. */
+export function opensOnSunday(hours: GooglePlace['currentOpeningHours']): boolean | undefined {
+  if (!hours?.periods) return undefined;
+  return hours.periods.some((p) => p.open?.day === 0);
+}
+
 export function mapPlace(place: GooglePlace, now: Date = new Date(), lang: Lang = 'fr'): RawPlace | null {
   if (!place.location || !place.displayName?.text) return null;
   const photo = place.photos?.[0];
@@ -304,6 +314,7 @@ export function mapPlace(place: GooglePlace, now: Date = new Date(), lang: Lang 
     userRatingCount: place.userRatingCount,
     priceLevel: place.priceLevel ? PRICE_FROM_GOOGLE[place.priceLevel] : undefined,
     opening: toOpeningStatus(place.currentOpeningHours, now, lang),
+    openSunday: opensOnSunday(place.currentOpeningHours),
     photo: photo ? mapPhoto(photo) : undefined,
     ambiance: ambianceOf(place),
   };

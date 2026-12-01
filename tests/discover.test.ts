@@ -52,12 +52,12 @@ describe('Découvrir Lille', () => {
 });
 
 describe('guides de saison', () => {
-  it('chaque rendez-vous de saison a son guide pratique', () => {
-    for (const s of SEASONAL) expect(findTour(s.tourId)?.tips?.length).toBeGreaterThan(0);
+  it('le parcours de Noël existe (carte et itinéraire du guide)', () => {
+    expect(findTour('noel')?.days[0]?.stops.length).toBeGreaterThan(3);
   });
 
   it('met en avant le marché de Noël début décembre, rien en mars', () => {
-    expect(currentSeason(new Date(2026, 11, 1))?.tourId).toBe('noel');
+    expect(currentSeason(new Date(2026, 11, 1))?.guide).toBe('/noel');
     expect(currentSeason(new Date(2026, 2, 10))).toBeUndefined();
   });
 });

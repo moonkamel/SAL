@@ -127,6 +127,8 @@ function AppWithLanguage() {
               <Stack.Screen name="privacy" options={{ title: 'Confidentialité' }} />
               <Stack.Screen name="notifications" options={{ title: t('Notifications') }} />
               <Stack.Screen name="tour/[id]" options={{ title: '' }} />
+              <Stack.Screen name="estaminets" options={{ title: t('Estaminets') }} />
+              <Stack.Screen name="noel" options={{ title: t('Noël à Lille') }} />
               <Stack.Screen
                 name="language"
                 options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }}

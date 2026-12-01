@@ -188,7 +188,8 @@ export default function HomeScreen() {
                     entering={FadeInRight.delay(motion.stagger * (3 + i)).duration(motion.slow)}
                   >
                     <PressableScale
-                      onPress={() => search(c.query)}
+                      // L'estaminet a sa rubrique : la culture flamande avant les adresses.
+                      onPress={() => (c.query === 'estaminet' ? router.push('/estaminets') : search(c.query))}
                       style={[
                         styles.category,
                         { backgroundColor: tone.surface, borderColor: tone.border, boxShadow: tone.cardShadow },

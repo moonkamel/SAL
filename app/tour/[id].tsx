@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,13 +9,12 @@ import { useUserLocation } from '@/src/features/location/LocationProvider';
 import { googleMapsTour } from '@/src/features/navigation/googleMaps';
 import { useI18n } from '@/src/i18n';
 import { track } from '@/src/lib/analytics';
-import { font, fonts, radius, spacing } from '@/src/theme';
-import { themedStyles, useColors } from '@/src/theme/tone';
+import { font, fonts, spacing } from '@/src/theme';
+import { themedStyles } from '@/src/theme/tone';
 import { findTour, tourPoints } from '@/shared/discover';
 
 /** Parcours prêt : carte des étapes, étapes numérotées, itinéraire à pied dans Google Maps. */
 export default function TourScreen() {
-  const colors = useColors();
   const styles = useStyles();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -60,18 +58,6 @@ export default function TourScreen() {
           <Text style={styles.muted}>{t(tour.subtitle)}</Text>
           <Text style={styles.faint}>{t(tour.distance)}</Text>
 
-          {tour.tips && (
-            <View style={styles.tips}>
-              <Text style={styles.tipsTitle}>{t('Bon à savoir')}</Text>
-              {tour.tips.map((tip) => (
-                <View key={tip.text} style={styles.tip}>
-                  <Ionicons name={tip.icon} size={20} color={colors.gold} />
-                  <Text style={styles.tipText}>{t(tip.text)}</Text>
-                </View>
-              ))}
-            </View>
-          )}
-
           {tour.days.map((day, d) => (
             <View key={d} style={styles.day}>
               {day.title && <Text style={styles.dayTitle}>{t(day.title)}</Text>}
@@ -113,18 +99,6 @@ const useStyles = themedStyles((colors) => ({
   muted: { color: colors.textMuted, fontSize: font.body, lineHeight: 22 },
   faint: { color: colors.textFaint, fontSize: font.small },
   day: { gap: spacing.md, marginTop: spacing.lg },
-  tips: {
-    gap: spacing.md,
-    marginTop: spacing.md,
-    padding: spacing.lg,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.gold,
-    backgroundColor: colors.goldTint,
-  },
-  tipsTitle: { color: colors.text, fontFamily: fonts.displayMedium, fontSize: font.body + 2 },
-  tip: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
-  tipText: { flex: 1, color: colors.text, fontSize: font.small, lineHeight: 20 },
   dayTitle: { color: colors.gold, fontFamily: fonts.displayMedium, fontSize: font.title - 2 },
   footer: {
     position: 'absolute',

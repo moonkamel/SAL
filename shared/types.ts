@@ -12,6 +12,8 @@ export type PriceLevel = 0 | 1 | 2 | 3 | 4;
 
 export interface SearchFilters {
   openNow?: boolean;
+  /** Seulement les lieux ouverts ce dimanche (week-ends des visiteurs, commerces souvent fermés). */
+  openSunday?: boolean;
   /** Distance maximale en mètres. */
   maxDistanceMeters?: number;
   /** Niveaux de prix acceptés. Vide ou absent = tous. */
@@ -52,6 +54,8 @@ export interface PlaceSummary {
   userRatingCount?: number;
   priceLevel?: PriceLevel;
   opening?: OpeningStatus;
+  /** Ouvert ce dimanche ; absent si les horaires sont inconnus. */
+  openSunday?: boolean;
   photo?: PhotoRef;
   distanceMeters: number;
   /** Estimation du temps de marche (en minutes), pas un calcul d'itinéraire. */

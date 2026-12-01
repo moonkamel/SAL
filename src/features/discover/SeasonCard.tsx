@@ -9,22 +9,24 @@ import { themedStyles, useColors } from '@/src/theme/tone';
 import { currentSeason } from '@/shared/discover';
 
 /**
- * Accueil, en saison (marché de Noël, Braderie) : le rendez-vous qui fait venir les
- * visiteurs, avec son guide pratique (accès, affluence, conseils), lisible hors ligne.
+ * Accueil, en saison (marché de Noël) : le rendez-vous qui fait venir les visiteurs,
+ * avec son guide complet (accès, affluence, saveurs, histoire), lisible hors ligne.
  */
 export function SeasonCard() {
   const colors = useColors();
   const styles = useStyles();
   const { t } = useI18n();
   const season = currentSeason(new Date());
-  if (!season) return null;
+  // Seuls les rendez-vous qui ont leur guide sont mis en avant sur l'accueil.
+  const guide = season?.guide;
+  if (!season || !guide) return null;
 
   return (
     <PressableScale
-      onPress={() => router.push({ pathname: '/tour/[id]', params: { id: season.tourId } })}
+      onPress={() => router.push(guide)}
       style={styles.card}
       accessibilityRole="button"
-      accessibilityLabel={t('{name} : le guide pratique', { name: t(season.name) })}
+      accessibilityLabel={t('{name} : le guide complet', { name: t(season.name) })}
     >
       <View style={styles.badge}>
         <Ionicons name={season.icon} size={14} color={colors.gold} />
@@ -37,7 +39,7 @@ export function SeasonCard() {
       <View style={styles.footer}>
         <Text style={styles.when}>{t(season.when)}</Text>
         <Text style={styles.action} numberOfLines={1}>
-          {t('Le guide pratique')} →
+          {t('Le guide complet')} →
         </Text>
       </View>
     </PressableScale>

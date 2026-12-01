@@ -22,6 +22,7 @@ export function countActiveFilters(f: SearchFilters): number {
     (f.maxDistanceMeters ? 1 : 0) +
     (f.priceLevels?.length ? 1 : 0) +
     (f.minRating ? 1 : 0) +
+    (f.openSunday ? 1 : 0) +
     (f.ambiance?.length ?? 0)
   );
 }
@@ -72,6 +73,17 @@ export function FilterSheet({ visible, filters, onApply, onClose }: Props) {
                   onPress={() => toggleAmbiance(a)}
                 />
               ))}
+            </View>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.label}>{t('Horaires')}</Text>
+            <View style={styles.chips}>
+              <Chip
+                label={t('Ouvert le dimanche')}
+                selected={draft.openSunday ?? false}
+                onPress={() => setDraft({ ...draft, openSunday: draft.openSunday ? undefined : true })}
+              />
             </View>
           </View>
 

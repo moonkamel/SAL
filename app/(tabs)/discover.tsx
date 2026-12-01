@@ -22,6 +22,7 @@ import type { LatLng, PlaceDetails } from '@/shared/types';
 
 /** « Découvrir Lille » : rendez-vous du moment, parcours prêts, incontournables, mon week-end. */
 export default function DiscoverScreen() {
+  const colors = useColors();
   const styles = useStyles();
   const insets = useSafeAreaInsets();
   const { t } = useI18n();
@@ -38,8 +39,7 @@ export default function DiscoverScreen() {
               stop={s}
               highlight
               extra={t(s.when)}
-              actionLabel={t('Le guide pratique')}
-              onPress={() => router.push({ pathname: '/tour/[id]', params: { id: s.tourId } })}
+              {...(s.guide ? { actionLabel: t('Le guide complet'), onPress: () => router.push(s.guide!) } : {})}
             />
           ))}
         </View>
@@ -51,6 +51,25 @@ export default function DiscoverScreen() {
         {TOURS.map((tour) => (
           <TourCard key={tour.id} id={tour.id} />
         ))}
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.heading}>{t('Estaminets')}</Text>
+        <PressableScale
+          onPress={() => router.push('/estaminets')}
+          style={styles.tour}
+          accessibilityRole="button"
+          accessibilityLabel={t('Estaminets')}
+        >
+          <View style={styles.tourIcon}>
+            <Ionicons name="beer-outline" size={24} color={colors.gold} />
+          </View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={styles.tourTitle}>{t('La taverne flamande')}</Text>
+            <Text style={styles.muted}>{t('Welsh, carbonade, bières du Nord : ce qu’il faut goûter et où')}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={colors.textFaint} />
+        </PressableScale>
       </View>
 
       <MyWeekend />

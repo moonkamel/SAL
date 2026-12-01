@@ -32,6 +32,7 @@ export const SearchRequestSchema = z.object({
   filters: z
     .object({
       openNow: z.boolean().optional(),
+      openSunday: z.boolean().optional(),
       maxDistanceMeters: z.number().positive().max(50_000).optional(),
       priceLevels: z
         .array(z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(4)]))
@@ -163,12 +164,15 @@ export function rankPlaces(
       };
     })
     .filter((p) => maxDistance === undefined || p.distanceMeters <= maxDistance)
+    // Horaires inconnus : écarté, on ne promet pas une ouverture le dimanche.
+    .filter((p) => !req.filters?.openSunday || p.openSunday === true)
     .sort((a, b) => b.score - a.score);
 }
 
 /** Un lieu sponsorisé doit respecter les filtres choisis par l'utilisateur. */
 export function passesFilters(p: PlaceSummary, f: SearchFilters = {}): boolean {
   if (f.openNow && !p.opening?.openNow) return false;
+  if (f.openSunday && p.openSunday !== true) return false;
   if (f.maxDistanceMeters !== undefined && p.distanceMeters > f.maxDistanceMeters) return false;
   if (f.priceLevels?.length && (p.priceLevel === undefined || !f.priceLevels.includes(p.priceLevel)))
     return false;
