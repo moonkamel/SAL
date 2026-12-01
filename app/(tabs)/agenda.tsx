@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, ScrollView, Text, View } from 'react-native';
 import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
 
@@ -71,12 +71,15 @@ export default function AgendaScreen() {
   const styles = useStyles();
   const params = useLocalSearchParams<{ when?: AgendaWhen }>();
   const [when, setWhen] = useState<AgendaWhen>(params.when ?? 'today');
-  // Calculées à l'ouverture ; la période demandée reste proposée même hors liste.
+  // L'onglet reste monté : une période demandée depuis l'accueil (« Ce week-end ») s'applique.
+  useEffect(() => {
+    if (params.when) setWhen(params.when);
+  }, [params.when]);
+  // La période demandée reste proposée même hors liste.
   const periods = useMemo(() => {
     const list = agendaPeriods();
     return list.includes(when) ? list : [...list, when];
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [when]);
   const [filters, setFilters] = useState<Filters>(NO_FILTER);
   const { coords } = useUserLocation();
   const { t, lang } = useI18n();

@@ -14,7 +14,8 @@ export const palette = {
   goldDeep: '#B8862E',
   stone: '#F5EEE2',
   stoneMuted: '#B9B4C6',
-  stoneFaint: '#7A7F9C',
+  // Assez contrasté (≥ 4,5:1) sur tous les fonds nuit, y compris les cartes.
+  stoneFaint: '#868BA8',
   green: '#5FD39A',
   coral: '#FF7A6B',
 } as const;
@@ -27,7 +28,8 @@ export const colors = {
   text: palette.stone,
   textMuted: palette.stoneMuted,
   textFaint: palette.stoneFaint,
-  accent: palette.brick,
+  // Brique un ton plus soutenu que la palette : texte blanc lisible dessus (≥ 4,5:1).
+  accent: '#C9472A',
   accentText: '#FFFFFF',
   gold: palette.gold,
   open: palette.green,
@@ -44,7 +46,8 @@ export const gradients = {
   /** Ciel nocturne de l'accueil, vers l'horizon légèrement réchauffé. */
   sky: [palette.night900, '#161B3C', '#3A2340'] as const,
   /** Boutons d'action principaux (« Y aller », « Démarrer »), de gauche à droite. */
-  brick: [palette.brickGlow, palette.brick, palette.brickDeep] as const,
+  // Assez sombre partout pour le texte blanc des boutons (contraste ≥ 4,5:1).
+  brick: ['#CC4728', '#B83C1E', palette.brickDeep] as const,
   /** Bas des photos : transparent → nuit. */
   photo: ['rgba(10,13,28,0)', 'rgba(10,13,28,0.35)', 'rgba(10,13,28,0.92)'] as const,
 };

@@ -48,7 +48,7 @@ const SORTS: { key: PlaceSort; label: string }[] = [
 export default function ResultsScreen() {
   const colors = useColors();
   const styles = useStyles();
-  const { q, ambiance } = useLocalSearchParams<{ q: string; ambiance?: string }>();
+  const { q, ambiance, open } = useLocalSearchParams<{ q: string; ambiance?: string; open?: string }>();
   const query = (q ?? '').trim();
   const { refresh } = useUserLocation();
   const { canRequestAds } = useAds();
@@ -57,7 +57,11 @@ export default function ResultsScreen() {
   // Filtres initiaux passés par l'accueil (ex. suggestion météo « en terrasse »).
   const [filters, setFilters] = useState<SearchFilters>(() => {
     const initial = parseAmbianceParam(ambiance);
-    return initial.length ? { ambiance: initial } : {};
+    return {
+      ...(initial.length ? { ambiance: initial } : {}),
+      // Raccourci « maintenant » de l'accueil : seulement les adresses ouvertes.
+      ...(open === '1' ? { openNow: true } : {}),
+    };
   });
   const [filtersVisible, setFiltersVisible] = useState(false);
   const [state, setState] = useState<State>({ kind: 'loading' });

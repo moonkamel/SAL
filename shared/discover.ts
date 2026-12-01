@@ -19,7 +19,14 @@ export type DiscoverIcon =
   | 'storefront-outline'
   | 'water-outline'
   | 'restaurant-outline'
-  | 'calendar-outline';
+  | 'calendar-outline'
+  | 'gift-outline'
+  | 'train-outline'
+  | 'car-outline'
+  | 'people-outline'
+  | 'cash-outline'
+  | 'time-outline'
+  | 'cellular-outline';
 
 /** Étape d'un parcours ou incontournable : un lieu précis, ou une recherche (« estaminet »). */
 export interface Stop {
@@ -42,6 +49,8 @@ export interface Tour {
   /** Distance totale à pied, indicative. */
   distance: string;
   days: { title?: string; stops: Stop[] }[];
+  /** Conseils pratiques (affluence, accès, paiement), affichés avant les étapes. */
+  tips?: { icon: DiscoverIcon; text: string }[];
 }
 
 // --- Lieux ---
@@ -229,6 +238,75 @@ export const TOURS: Tour[] = [
   },
 ];
 
+// --- Guides de saison (mis en avant quand le rendez-vous approche) ---
+
+const MARCHE_NOEL: Stop = {
+  id: 'marche-noel',
+  name: tx('Marché de Noël, place Rihour'),
+  text: tx('Près de 90 chalets : artisanat, vin chaud, gaufres et spécialités du Nord.'),
+  icon: 'gift-outline',
+  location: { lat: 50.6362, lng: 3.061 },
+  duration: tx('1 h'),
+};
+
+const GRANDE_ROUE: Stop = {
+  id: 'grande-roue',
+  name: tx('Grande roue de la Grand-Place'),
+  text: tx('Lille illuminée vue d’en haut, entre la Vieille Bourse et le beffroi de la Chambre de commerce.'),
+  icon: 'eye-outline',
+  location: { lat: 50.6368, lng: 3.0635 },
+  duration: tx('30 min'),
+};
+
+const BRADERIE_VIEUX_LILLE: Stop = {
+  id: 'braderie-vieux-lille',
+  name: tx('Antiquaires du Vieux-Lille'),
+  text: tx('Les plus belles pièces se chinent dans les rues pavées du Vieux-Lille, tôt le samedi matin.'),
+  icon: 'storefront-outline',
+  location: { lat: 50.6405, lng: 3.0635 },
+  duration: tx('2 h'),
+};
+
+const MOULES_FRITES: Stop = {
+  id: 'moules-frites',
+  name: tx('Moules-frites'),
+  text: tx('La tradition de la Braderie : les restaurants empilent les coquilles devant leur porte.'),
+  icon: 'restaurant-outline',
+  query: tx('moules frites'),
+  duration: tx('1 h'),
+};
+
+export const SEASON_TOURS: Tour[] = [
+  {
+    id: 'noel',
+    title: tx('Noël à Lille'),
+    subtitle: tx('Marché de Noël, grande roue et Vieux-Lille illuminé : le guide pratique'),
+    icon: 'gift-outline',
+    distance: tx('environ 2 km à pied'),
+    tips: [
+      { icon: 'people-outline', text: tx('Le samedi et en fin d’après-midi, c’est la foule : venez en semaine ou en début de journée.') },
+      { icon: 'train-outline', text: tx('Le marché est à 10 min à pied des gares Lille-Flandres et Lille-Europe ; métro ligne 1, station Rihour.') },
+      { icon: 'car-outline', text: tx('En voiture, évitez l’hyper-centre : garez-vous dans un parking relais et prenez le métro.') },
+      { icon: 'cellular-outline', text: tx('Ce guide reste lisible sans connexion : pratique si vous n’avez pas de forfait à l’étranger.') },
+    ],
+    days: [{ stops: [MARCHE_NOEL, GRANDE_ROUE, VIEUX_LILLE, MEERT, OPERA, ESTAMINET] }],
+  },
+  {
+    id: 'braderie',
+    title: tx('La Braderie, mode d’emploi'),
+    subtitle: tx('Plus de 2 millions de visiteurs en un week-end : nos conseils pour en profiter'),
+    icon: 'storefront-outline',
+    distance: tx('la ville entière, à pied'),
+    tips: [
+      { icon: 'car-outline', text: tx('Le centre est fermé aux voitures : garez-vous dans un parking relais et prenez le métro.') },
+      { icon: 'time-outline', text: tx('Les meilleures affaires partent tôt : arrivez le samedi matin.') },
+      { icon: 'cash-outline', text: tx('Prévoyez des espèces : beaucoup d’exposants n’acceptent pas la carte.') },
+      { icon: 'cellular-outline', text: tx('Le réseau mobile sature dans la foule : fixez un point de rendez-vous avec vos proches.') },
+    ],
+    days: [{ stops: [GRAND_PLACE, BRADERIE_VIEUX_LILLE, MOULES_FRITES, BIERES] }],
+  },
+];
+
 // --- Incontournables ---
 
 export const MUST_SEE: Stop[] = [GRAND_PLACE, VIEUX_LILLE, BEFFROI, PBA, TREILLE, CITADELLE, HOSPICE, WAZEMMES, PISCINE, LAM];
@@ -238,6 +316,8 @@ export interface Seasonal extends Stop {
   /** Vrai si le rendez-vous est à mettre en avant à cette date. */
   active: (d: Date) => boolean;
   when: string;
+  /** Guide pratique de la saison (SEASON_TOURS). */
+  tourId: string;
 }
 
 /** Premier samedi de septembre (la Braderie a lieu ce week-end-là). */
@@ -253,6 +333,7 @@ export const SEASONAL: Seasonal[] = [
     name: tx('La Braderie de Lille'),
     text: tx('Le plus grand marché aux puces d’Europe envahit toute la ville, avec moules-frites à volonté.'),
     when: tx('premier week-end de septembre'),
+    tourId: 'braderie',
     icon: 'storefront-outline',
     location: { lat: 50.6368, lng: 3.0635 },
     // Annoncée trois semaines avant, jusqu'au dimanche soir.
@@ -268,6 +349,7 @@ export const SEASONAL: Seasonal[] = [
     name: tx('Marché de Noël et grande roue'),
     text: tx('Chalets place Rihour, vin chaud et grande roue illuminée sur la Grand-Place.'),
     when: tx('de fin novembre à fin décembre'),
+    tourId: 'noel',
     icon: 'sparkles-outline',
     location: { lat: 50.6362, lng: 3.061 },
     // Du 15 novembre au 31 décembre.
@@ -308,5 +390,10 @@ function dist2(a: LatLng, b: LatLng): number {
 }
 
 export function findTour(id: string): Tour | undefined {
-  return TOURS.find((t) => t.id === id);
+  return TOURS.find((t) => t.id === id) ?? SEASON_TOURS.find((t) => t.id === id);
+}
+
+/** Rendez-vous de saison à mettre en avant aujourd'hui, s'il y en a un. */
+export function currentSeason(d: Date): Seasonal | undefined {
+  return SEASONAL.find((s) => s.active(d));
 }

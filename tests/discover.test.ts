@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
 import { googleMapsTour } from '@/src/features/navigation/googleMaps';
-import { braderieSaturday, MUST_SEE, orderByProximity, SEASONAL, TOURS, tourPoints } from '@/shared/discover';
+import {
+  braderieSaturday,
+  currentSeason,
+  findTour,
+  MUST_SEE,
+  orderByProximity,
+  SEASONAL,
+  TOURS,
+  tourPoints,
+} from '@/shared/discover';
 
 describe('Découvrir Lille', () => {
   it('Braderie : premier week-end de septembre, annoncée 3 semaines avant', () => {
@@ -39,5 +48,16 @@ describe('Découvrir Lille', () => {
     expect(url.searchParams.get('destination')).toBe('5,6');
     expect(url.searchParams.get('waypoints')).toBe('1,2|3,4');
     expect(url.searchParams.get('travelmode')).toBe('walking');
+  });
+});
+
+describe('guides de saison', () => {
+  it('chaque rendez-vous de saison a son guide pratique', () => {
+    for (const s of SEASONAL) expect(findTour(s.tourId)?.tips?.length).toBeGreaterThan(0);
+  });
+
+  it('met en avant le marché de Noël début décembre, rien en mars', () => {
+    expect(currentSeason(new Date(2026, 11, 1))?.tourId).toBe('noel');
+    expect(currentSeason(new Date(2026, 2, 10))).toBeUndefined();
   });
 });

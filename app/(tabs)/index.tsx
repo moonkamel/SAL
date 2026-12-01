@@ -25,6 +25,8 @@ import { useLiveData } from '@/src/features/lille/useLiveData';
 import { useUserLocation } from '@/src/features/location/LocationProvider';
 import { OffersRail, TonightRail } from '@/src/features/moment/HomeRails';
 import { DiscoverCard } from '@/src/features/discover/DiscoverCard';
+import { SeasonCard } from '@/src/features/discover/SeasonCard';
+import { NowShortcuts } from '@/src/features/moment/NowShortcuts';
 import { WeatherCard } from '@/src/features/moment/WeatherCard';
 import { NotificationInvite } from '@/src/features/notifications/NotificationInvite';
 import { weatherIcon } from '@/src/features/moment/weatherIcons';
@@ -161,6 +163,8 @@ export default function HomeScreen() {
               entering={FadeInDown.delay(motion.stagger * 3).duration(motion.slow)}
               style={[styles.padded, styles.moments]}
             >
+              <NowShortcuts />
+              <SeasonCard />
               <DiscoverCard />
               {weather && (
                 <WeatherCard data={weather} onPress={(s) => search(s.query, s.ambiance)} />

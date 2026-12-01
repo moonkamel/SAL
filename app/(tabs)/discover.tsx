@@ -33,7 +33,14 @@ export default function DiscoverScreen() {
         <View style={styles.section}>
           <Text style={styles.heading}>{t('En ce moment')}</Text>
           {seasonal.map((s) => (
-            <StopRow key={s.id} stop={s} highlight extra={t(s.when)} />
+            <StopRow
+              key={s.id}
+              stop={s}
+              highlight
+              extra={t(s.when)}
+              actionLabel={t('Le guide pratique')}
+              onPress={() => router.push({ pathname: '/tour/[id]', params: { id: s.tourId } })}
+            />
           ))}
         </View>
       )}

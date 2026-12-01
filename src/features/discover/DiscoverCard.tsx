@@ -7,15 +7,12 @@ import { PressableScale } from '@/src/components/PressableScale';
 import { useT } from '@/src/i18n';
 import { font, fonts, gradients, radius, shadows, spacing } from '@/src/theme';
 import { themedStyles, useColors } from '@/src/theme/tone';
-import { SEASONAL } from '@/shared/discover';
 
 /** Accueil : « Découvrir Lille », parcours prêts et incontournables pour les visiteurs. */
 export function DiscoverCard() {
   const colors = useColors();
   const styles = useStyles();
   const t = useT();
-  // En saison, le rendez-vous du moment (Braderie, marché de Noël) est annoncé sur la carte.
-  const season = SEASONAL.find((s) => s.active(new Date()));
 
   return (
     <PressableScale
@@ -31,7 +28,7 @@ export function DiscoverCard() {
         <View style={{ flex: 1 }}>
           <Text style={styles.title}>{t('Découvrir Lille')}</Text>
           <Text style={styles.subtitle} numberOfLines={2}>
-            {season ? t('En ce moment : {name}', { name: t(season.name) }) : t('Lille en 1 jour, en un week-end, les incontournables')}
+            {t('Lille en 1 jour, en un week-end, les incontournables')}
           </Text>
         </View>
         <Ionicons name="arrow-forward" size={22} color={colors.accentText} />

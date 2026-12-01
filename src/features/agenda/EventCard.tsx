@@ -106,7 +106,7 @@ const useStyles = themedStyles((colors) => ({
   body: { flex: 1, padding: spacing.md, gap: 3 },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   time: { color: colors.gold, fontSize: font.small, fontWeight: '800', flexShrink: 1 },
-  featured: { backgroundColor: palette.brick, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 1 },
+  featured: { backgroundColor: palette.brickDeep, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 1 },
   featuredText: { color: colors.accentText, fontSize: font.tiny, fontWeight: '800' },
   title: { color: colors.text, fontFamily: fonts.displayMedium, fontSize: font.body },
   venue: { color: colors.text, fontSize: font.small },
