@@ -78,7 +78,8 @@ function AppWithLanguage() {
   const statusBar = useTone().tone === 'day' ? 'dark' : 'light';
   // Statistiques anonymes : ouverture de l'app et écrans vus (« /place/[id] », jamais l'identifiant).
   const segments = useSegments();
-  const screen = `/${segments.join('/')}`;
+  // Sans les groupes de routes (« (tabs) ») : « / », « /agenda »…
+  const screen = `/${segments.filter((s) => !s.startsWith('(')).join('/')}`;
   useEffect(() => {
     if (ready) track('app_open');
   }, [ready]);
@@ -115,19 +116,16 @@ function AppWithLanguage() {
                 contentStyle: { backgroundColor: colors.background },
               }}
             >
-              <Stack.Screen name="index" options={{ headerShown: false }} />
+              <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t('Accueil') }} />
               <Stack.Screen name="results" options={{ title: t('Résultats') }} />
               <Stack.Screen name="place/[id]" options={{ title: '' }} />
-              <Stack.Screen name="favorites" options={{ title: t('Favoris') }} />
               <Stack.Screen name="route/[id]" options={{ title: t('Itinéraire') }} />
               <Stack.Screen name="transit/[id]" options={{ title: t('En transports') }} />
               <Stack.Screen name="offers" options={{ title: t('Bons plans') }} />
-              <Stack.Screen name="agenda" options={{ title: t('Agenda') }} />
               <Stack.Screen name="event/[id]" options={{ title: '' }} />
               <Stack.Screen name="admin" options={{ title: 'Espace partenaires' }} />
               <Stack.Screen name="privacy" options={{ title: 'Confidentialité' }} />
               <Stack.Screen name="notifications" options={{ title: t('Notifications') }} />
-              <Stack.Screen name="discover" options={{ title: t('Découvrir Lille') }} />
               <Stack.Screen name="tour/[id]" options={{ title: '' }} />
               <Stack.Screen
                 name="language"

@@ -423,5 +423,9 @@
   "Vos favoris et vos rappels. Décochez ce que vous ne voulez pas visiter.": "Deine Favoriten und Erinnerungen. Entferne das Häkchen bei allem, was du nicht besuchen willst.",
   "Y aller": "Hinkommen",
   "Y aller : {name}": "Hinkommen: {name}",
-  "Y aller avec Google Maps": "Mit Google Maps hinkommen"
+  "Y aller avec Google Maps": "Mit Google Maps hinkommen",
+  "Accueil": "Start",
+  "Découvrir": "Entdecken",
+  "Voir toute la semaine": "Ganze Woche anzeigen",
+  "Le service est momentanément indisponible. Réessayez dans un instant.": "Der Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es gleich noch einmal."
 }

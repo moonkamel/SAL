@@ -196,11 +196,19 @@ export default function AgendaScreen() {
             ) : null
           }
           ListEmptyComponent={
-            <Text style={styles.muted}>
-              {events.length
-                ? t('Aucune sortie avec ces filtres. Essayez d’en retirer un.')
-                : t('Rien de prévu dans l’agenda pour le moment.')}
-            </Text>
+            <View style={{ gap: spacing.md }}>
+              <Text style={styles.muted}>
+                {events.length
+                  ? t('Aucune sortie avec ces filtres. Essayez d’en retirer un.')
+                  : t('Rien de prévu dans l’agenda pour le moment.')}
+              </Text>
+              {/* Rien ce jour-là : un geste pour élargir à la semaine. */}
+              {!events.length && (when === 'today' || when === 'tomorrow') && (
+                <View style={{ alignSelf: 'center' }}>
+                  <Chip label={t('Voir toute la semaine')} selected onPress={() => setWhen('week')} />
+                </View>
+              )}
+            </View>
           }
           renderItem={({ item }) => (
             <Animated.View layout={LinearTransition.duration(motion.base)} entering={FadeIn.duration(motion.base)}>

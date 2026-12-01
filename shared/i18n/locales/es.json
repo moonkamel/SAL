@@ -423,5 +423,9 @@
   "Vos favoris et vos rappels. Décochez ce que vous ne voulez pas visiter.": "Tus favoritos y recordatorios. Desmarca lo que no quieras visitar.",
   "Y aller": "Ir",
   "Y aller : {name}": "Ir: {name}",
-  "Y aller avec Google Maps": "Ir con Google Maps"
+  "Y aller avec Google Maps": "Ir con Google Maps",
+  "Accueil": "Inicio",
+  "Découvrir": "Descubrir",
+  "Voir toute la semaine": "Ver toda la semana",
+  "Le service est momentanément indisponible. Réessayez dans un instant.": "El servicio no está disponible en este momento. Vuelve a intentarlo en un instante."
 }

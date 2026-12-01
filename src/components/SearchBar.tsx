@@ -90,6 +90,8 @@ const useStyles = themedStyles((colors) => ({
   },
   input: {
     flex: 1,
+    // Sans cela, le champ garde sa largeur par défaut sur le web et pousse le bouton hors de l'écran.
+    minWidth: 0,
     color: colors.text,
     fontSize: font.body + 2,
     paddingVertical: spacing.md,

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Text, View } from 'react-native';
 
 import { GoogleAttribution } from '@/src/components/GoogleAttribution';
+import { GradientButton } from '@/src/components/GradientButton';
 import { PlaceCard } from '@/src/components/PlaceCard';
 import { useFavorites } from '@/src/features/favorites/FavoritesProvider';
 import { useUserLocation } from '@/src/features/location/LocationProvider';
@@ -59,6 +60,9 @@ export default function FavoritesScreen() {
         <Ionicons name="heart-outline" size={48} color={colors.textFaint} />
         <Text style={styles.message}>{t('Aucun favori pour l’instant.')}</Text>
         <Text style={styles.hint}>{t('Touchez le cœur sur la fiche d’un lieu pour le retrouver ici.')}</Text>
+        <View style={{ marginTop: spacing.lg, alignSelf: 'stretch' }}>
+          <GradientButton title={t('Découvrir Lille')} icon="map" onPress={() => router.push('/discover')} />
+        </View>
       </View>
     );
   }

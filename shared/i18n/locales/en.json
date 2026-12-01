@@ -423,5 +423,9 @@
   "Vos favoris et vos rappels. Décochez ce que vous ne voulez pas visiter.": "Your favourites and reminders. Untick anything you don’t want to visit.",
   "Y aller": "Get there",
   "Y aller : {name}": "Get there: {name}",
-  "Y aller avec Google Maps": "Get there with Google Maps"
+  "Y aller avec Google Maps": "Get there with Google Maps",
+  "Accueil": "Home",
+  "Découvrir": "Discover",
+  "Voir toute la semaine": "See the whole week",
+  "Le service est momentanément indisponible. Réessayez dans un instant.": "The service is temporarily unavailable. Please try again in a moment."
 }

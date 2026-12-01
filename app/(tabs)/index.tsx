@@ -1,8 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router, useFocusEffect } from 'expo-router';
-import { setStatusBarStyle } from 'expo-status-bar';
-import { type ComponentProps, useCallback } from 'react';
+import { router } from 'expo-router';
+import type { ComponentProps } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -62,14 +61,6 @@ export default function HomeScreen() {
   const { tone: toneName, c: tone } = useTone();
   const day = toneName === 'day';
   const { t: tr, lang } = useI18n();
-
-  // Barre d'état sombre sur le ciel clair ; les autres écrans restent en tonalité nuit.
-  useFocusEffect(
-    useCallback(() => {
-      setStatusBarStyle(day ? 'dark' : 'light');
-      return () => setStatusBarStyle('light');
-    }, [day]),
-  );
 
   const { coords } = useUserLocation();
   // Arrondi à ~1 km : pas de nouvel appel à chaque petit déplacement.
@@ -138,13 +129,12 @@ export default function HomeScreen() {
                   <Text style={styles.langFlag}>{LANG_INFO[lang].flags[0]}</Text>
                 </PressableScale>
                 <PressableScale
-                  onPress={() => router.push('/favorites')}
-                  style={[styles.favButton, { backgroundColor: tone.glass, borderColor: tone.glassBorder }]}
+                  onPress={() => router.push('/notifications')}
+                  style={[styles.iconButton, { backgroundColor: tone.glass, borderColor: tone.glassBorder }]}
                   accessibilityRole="button"
-                  accessibilityLabel={tr('Mes favoris')}
+                  accessibilityLabel={tr('Notifications et rappels')}
                 >
-                  <Ionicons name="heart" size={18} color={colors.accent} />
-                  <Text style={[styles.favText, { color: tone.text }]}>{tr('Favoris')}</Text>
+                  <Ionicons name="notifications-outline" size={20} color={tone.text} />
                 </PressableScale>
                 </View>
               </Animated.View>
@@ -214,7 +204,7 @@ export default function HomeScreen() {
               </ScrollView>
             </View>
 
-            <View style={styles.padded}>
+            <View style={[styles.padded, { marginTop: spacing.lg }]}>
               <LocationBanner />
             </View>
 
@@ -252,15 +242,6 @@ export default function HomeScreen() {
                 </View>
               </Animated.View>
             )}
-            <Pressable
-              onPress={() => router.push('/notifications')}
-              style={styles.footerLink}
-              hitSlop={8}
-              accessibilityRole="button"
-            >
-              <Ionicons name="notifications-outline" size={14} color={tone.textFaint} />
-              <Text style={[styles.privacyText, { color: tone.textFaint }]}>{tr('Notifications et rappels')}</Text>
-            </Pressable>
           </ScrollView>
 
           {privacyOptionsRequired && (
@@ -273,9 +254,8 @@ export default function HomeScreen() {
               <Text style={[styles.privacyText, { color: tone.textFaint }]}>{tr('Confidentialité et publicité')}</Text>
             </Pressable>
           )}
-          <View style={{ paddingBottom: insets.bottom }}>
-            <AdBanner />
-          </View>
+          {/* La barre d'onglets gère la zone sûre du bas. */}
+          <AdBanner />
         </KeyboardAvoidingView>
       </View>
     </>
@@ -312,16 +292,13 @@ const useStyles = themedStyles((colors) => ({
   weatherText: { color: colors.text, fontSize: font.tiny, fontWeight: '800' },
   moments: { marginTop: spacing.lg, gap: spacing.md },
   moment: { flexShrink: 1, color: colors.gold, fontSize: font.tiny, fontWeight: '800', letterSpacing: 1.6 },
-  favButton: {
-    flexDirection: 'row',
+  iconButton: {
+    width: TOUCH_TARGET - 4,
+    height: TOUCH_TARGET - 4,
     alignItems: 'center',
-    gap: spacing.xs,
-    minHeight: TOUCH_TARGET - 4,
-    paddingHorizontal: spacing.lg,
+    justifyContent: 'center',
     borderRadius: radius.pill,
-    backgroundColor: colors.glass,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.glassBorder,
   },
   topActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   langButton: {
@@ -334,7 +311,6 @@ const useStyles = themedStyles((colors) => ({
     borderWidth: StyleSheet.hairlineWidth,
   },
   langFlag: { fontSize: 16 },
-  favText: { color: colors.text, fontSize: font.small, fontWeight: '700' },
   hero: {
     color: colors.text,
     fontFamily: fonts.display,
@@ -394,13 +370,5 @@ const useStyles = themedStyles((colors) => ({
   historySeparator: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   historyText: { flex: 1, color: colors.text, fontSize: font.body },
   privacy: { alignItems: 'center', paddingVertical: spacing.sm },
-  footerLink: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    paddingTop: spacing.xl,
-    paddingBottom: spacing.sm,
-  },
   privacyText: { color: colors.textFaint, fontSize: font.tiny, textDecorationLine: 'underline' },
 }));

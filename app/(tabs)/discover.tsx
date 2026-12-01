@@ -166,10 +166,12 @@ function MyWeekend() {
                 >
                   <Ionicons name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? colors.accent : colors.textFaint} />
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.stopName} numberOfLines={1}>
-                      {i.event ? '🎟 ' : ''}
-                      {i.name}
-                    </Text>
+                    <View style={styles.nameRow}>
+                      {i.event && <Ionicons name="ticket-outline" size={16} color={colors.gold} />}
+                      <Text style={[styles.stopName, { flexShrink: 1 }]} numberOfLines={1}>
+                        {i.name}
+                      </Text>
+                    </View>
                     <Text style={styles.faint} numberOfLines={1}>
                       {i.detail}
                     </Text>
@@ -219,6 +221,7 @@ const useStyles = themedStyles((colors) => ({
     backgroundColor: colors.goldTint,
   },
   tourTitle: { color: colors.text, fontFamily: fonts.displayMedium, fontSize: font.body + 2 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   stopName: { color: colors.text, fontSize: font.body, fontWeight: '800' },
   check: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: TOUCH_TARGET },
 }));

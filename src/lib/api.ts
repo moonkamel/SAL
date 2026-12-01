@@ -18,7 +18,7 @@ import type {
   VlilleResponse,
   WeatherResponse,
 } from '@/shared/types';
-import { translate } from '@/shared/i18n';
+import { translate, tx } from '@/shared/i18n';
 
 import { currentLang } from '@/src/i18n';
 
@@ -39,7 +39,8 @@ export function apiOrigin(): string {
 
 export class ApiRequestError extends Error {}
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+/** `detailed` : garde le message exact du serveur (espace partenaires, pour diagnostiquer). */
+async function request<T>(path: string, init?: RequestInit, detailed = false): Promise<T> {
   const lang = currentLang();
   let res: Response;
   try {
@@ -53,8 +54,14 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
   if (!res.ok) {
     const body = (await res.json().catch(() => null)) as ApiError | null;
-    // Messages d'erreur du serveur rédigés en français : traduits ici.
-    throw new ApiRequestError(translate(lang, body?.error ?? 'Une erreur est survenue. Réessayez.'));
+    // Erreur du serveur (clé manquante, Google indisponible…) : détail technique inutile
+    // pour l'utilisateur. Les autres messages (trop de requêtes, saisie) sont rédigés pour lui.
+    const message =
+      !body?.error || (res.status >= 500 && !detailed)
+        ? tx('Le service est momentanément indisponible. Réessayez dans un instant.')
+        : body.error;
+    // Messages rédigés en français : traduits ici.
+    throw new ApiRequestError(translate(lang, message));
   }
   return (await res.json()) as T;
 }
@@ -186,7 +193,7 @@ export function adminRequest<T>(
       ...(init.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
     },
     body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
-  });
+  }, true);
 }
 
 /** URL complète d'un lien partenaire (passe par /api/go, qui compte le clic). */
